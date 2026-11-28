@@ -8,7 +8,7 @@
   <title>ROAST // LAB — кофе с характером</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -29,16 +29,69 @@
     </button>
   </header>
 
+  <section class="demo-panel" aria-label="Демо-режим: выберите атмосферу вашего бренда">
+    <div class="demo-panel-title"><span class="eyebrow">ДЕМО-РЕЖИМ</span><strong>Выберите атмосферу вашего бренда</strong></div>
+    <div class="theme-switch" role="group" aria-label="Атмосфера бренда">
+      <button class="theme-option active" type="button" data-theme-choice="paper" aria-pressed="true"><span class="theme-index">01</span>Крафт / Бумага</button>
+      <button class="theme-option" type="button" data-theme-choice="interior" aria-pressed="false"><span class="theme-index">02</span>Фото интерьера</button>
+      <button class="theme-option" type="button" data-theme-choice="loft" aria-pressed="false"><span class="theme-index">03</span>Тёмный лофт</button>
+    </div>
+  </section>
+
   <main>
     <section class="hero" id="home">
       <div class="hero-copy">
         <span class="eyebrow"><i></i> <span data-i18n="heroEyebrow">СВЕЖАЯ ОБЖАРКА · МОСКВА</span></span>
         <h1 data-i18n-html="heroTitle">Кофе — это<br /><em>путешествие.</em></h1>
         <p data-i18n="heroDescription">Находим выдающиеся лоты, бережно обжариваем и делимся тем, что действительно любим.</p>
-        <a class="text-link" href="#coffee"><span data-i18n="heroLink">Выбрать свой кофе</span><span>↘</span></a>
+        <dl class="roast-specs" aria-label="Характеристики обжарки">
+          <div><dt data-i18n="specTemperature">Температура</dt><dd>204°C</dd></div>
+          <div><dt data-i18n="specRoast">Обжарка</dt><dd data-i18n="specRoastValue">Средняя / фильтр</dd></div>
+          <div><dt data-i18n="specLocation">Локация</dt><dd data-i18n="specLocationValue">Москва</dd></div>
+        </dl>
+        <div class="hero-actions"><a class="hero-primary" href="#coffee"><span data-i18n="heroLink">Выбрать сорт</span><span>↗</span></a><a class="hero-secondary" href="#menu" data-i18n="heroMenuLink">Наше меню</a></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orbit"></div>
+        <svg class="topographic-lines" viewBox="0 0 650 520" preserveAspectRatio="none"><path d="M15 132c78-71 141-64 207-16s111 48 173 3 151-64 240-13M4 154c85-66 147-56 210-9s111 48 177 1 151-59 246-8M-8 178c91-61 153-48 213-2s111 48 181-2 152-53 251-1M12 378c76-51 131-43 191-4s112 44 173 8 145-50 258-1M0 399c83-47 139-37 198 2s110 42 176 6 146-45 264 4"/><path d="M39 121c66-45 121-39 173 0s102 42 157 7 135-55 221-15M27 388c72-35 119-30 174 4s101 39 163 8 133-47 237-3"/></svg>
+        <svg class="hero-illustration" viewBox="0 0 650 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroBagOne" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efe4d5"/><stop offset="1" stop-color="#cdbba7"/></linearGradient>
+            <linearGradient id="heroBagTwo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5ecdf"/><stop offset="1" stop-color="#ddcdb9"/></linearGradient>
+            <linearGradient id="heroCup" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f3eb"/><stop offset="1" stop-color="#cbb8a4"/></linearGradient>
+            <radialGradient id="heroCrema"><stop stop-color="#f4d9a9"/><stop offset="1" stop-color="#b97543"/></radialGradient>
+            <filter id="heroShadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#493426" flood-opacity=".22"/></filter>
+          </defs>
+          <ellipse cx="343" cy="455" rx="238" ry="25" fill="#806b58" opacity=".13"/>
+          <g opacity=".55" fill="#936744"><ellipse cx="106" cy="377" rx="14" ry="8" transform="rotate(-31 106 377)"/><path d="M96 383q12-11 21-13" fill="none" stroke="#f0d7b8" stroke-width="2"/><ellipse cx="151" cy="430" rx="12" ry="7" transform="rotate(27 151 430)"/><path d="M141 426q11 3 19 10" fill="none" stroke="#f0d7b8" stroke-width="2"/><ellipse cx="505" cy="411" rx="14" ry="8" transform="rotate(34 505 411)"/><path d="M494 405q11 4 20 13" fill="none" stroke="#f0d7b8" stroke-width="2"/><ellipse cx="548" cy="363" rx="11" ry="7" transform="rotate(-23 548 363)"/><path d="M540 368q7-9 16-11" fill="none" stroke="#f0d7b8" stroke-width="2"/></g>
+          <g filter="url(#heroShadow)" transform="rotate(-9 228 258)">
+            <path d="M121 111 136 89h143l17 22 13 39-12 218q-1 16-17 18H141q-16-2-17-18l-13-218z" fill="url(#heroBagOne)" stroke="#b6a48f" stroke-width="2"/>
+            <path d="M121 111h188l-10 39H110z" fill="#c7b39d"/><path d="M140 98h137m-137 6h137" stroke="#a8927b"/>
+            <path d="M143 169h143v177H143z" fill="#d6b98f"/><path d="M143 169h143v34H143z" fill="#a95637"/>
+            <text x="214" y="191" text-anchor="middle" fill="#fff3e7" font-family="Arial,sans-serif" font-size="10" letter-spacing="3">ROAST // LAB</text>
+            <circle cx="214" cy="259" r="40" fill="none" stroke="#a95637" stroke-width="2"/><circle cx="214" cy="259" r="29" fill="none" stroke="#a95637"/><path d="M214 221c-13 18-13 58 0 76m0-76c13 18 13 58 0 76m-37-38h74" fill="none" stroke="#a95637" stroke-width="1.5"/>
+            <text x="214" y="322" text-anchor="middle" fill="#654b38" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">ETHIOPIA · 250 G</text>
+          </g>
+          <g filter="url(#heroShadow)" transform="rotate(8 418 254)">
+            <path d="M326 133 339 114h126l14 19 11 34-10 194q-1 14-15 16H344q-14-2-15-16l-11-194z" fill="url(#heroBagTwo)" stroke="#c7b7a5" stroke-width="2"/>
+            <path d="M326 133h164l-8 34H316z" fill="#d9c9b7"/><path d="M343 122h123m-123 6h123" stroke="#b5a28e"/>
+            <path d="M344 184h126v158H344z" fill="#e6d6bc"/><path d="M344 184h126v31H344z" fill="#66765d"/>
+            <text x="407" y="204" text-anchor="middle" fill="#f8f1e6" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">ROAST // LAB</text>
+            <path d="M365 255q42-42 84 0m-91 16q49-48 98 0m-86 19q37-36 74 0" fill="none" stroke="#66765d" stroke-width="2"/><circle cx="405" cy="267" r="5" fill="#66765d"/>
+            <text x="407" y="319" text-anchor="middle" fill="#654b38" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.5">COLOMBIA · 250 G</text>
+          </g>
+          <g class="hero-steam" fill="none" stroke="#9c7d63" stroke-width="3" stroke-linecap="round" opacity=".28"><path d="M328 324c-13-13 13-21 0-36s9-19 3-31"/><path d="M351 316c-10-14 12-22 2-37s8-19 3-30"/><path d="M374 324c-12-12 11-22 1-36s7-18 2-28"/></g>
+          <g filter="url(#heroShadow)" transform="rotate(-5 351 390)">
+            <ellipse cx="353" cy="404" rx="78" ry="20" fill="#b8a28c"/><path d="M286 347h133l-10 69q-3 20-22 22h-65q-19-2-22-22z" fill="url(#heroCup)" stroke="#c5b29e" stroke-width="2"/><ellipse cx="352" cy="348" rx="67" ry="19" fill="#68402c"/><ellipse cx="352" cy="346" rx="57" ry="13" fill="url(#heroCrema)"/><path d="M337 346q15-13 29 0t27 0" fill="none" stroke="#f5e2c2" stroke-width="3" stroke-linecap="round"/><path d="M418 361q48-8 40 30-4 18-44 12" fill="none" stroke="#c5b29e" stroke-width="12"/><path d="M418 361q48-8 40 30-4 18-44 12" fill="none" stroke="#e7dbcc" stroke-width="7"/>
+          </g>
+          <g fill="#815736"><ellipse cx="265" cy="432" rx="13" ry="8" transform="rotate(-28 265 432)"/><path d="M255 437q10-10 20-12" fill="none" stroke="#ead3b4" stroke-width="2"/><ellipse cx="455" cy="448" rx="13" ry="8" transform="rotate(24 455 448)"/><path d="M445 443q11 4 20 11" fill="none" stroke="#ead3b4" stroke-width="2"/></g>
+        </svg>
+        <svg class="roaster-stamp" viewBox="0 0 120 120"><defs><path id="stampCircle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="38"/><text><textPath href="#stampCircle">FRESH ROAST • SPECIALTY COFFEE • 100% ARABICA • </textPath></text><text x="60" y="64" class="stamp-center">R // L</text></svg>
+        <div class="batch-label"><span class="batch-label-title">BATCH №042 <i>•</i> SCA SCORE 88.75</span><span class="barcode" aria-hidden="true"></span><span class="batch-label-foot">ROASTED WITH CARE · MOSCOW</span></div>
       </div>
       <div class="hero-note"><span>01 — 04</span><span data-i18n="heroNote">ОТКРОЙТЕ СВОЙ ВКУС</span></div>
     </section>
+    <div class="roast-marquee" aria-label="Свежая обжарка и бесплатная доставка"><div class="marquee-track"><span data-i18n="marqueeText">СВЕЖАЯ ОБЖАРКА КАЖДОЕ УТРО · БЕСПЛАТНАЯ ДОСТАВКА ОТ 3 000 ₽ ·</span><span aria-hidden="true" data-i18n="marqueeText">СВЕЖАЯ ОБЖАРКА КАЖДОЕ УТРО · БЕСПЛАТНАЯ ДОСТАВКА ОТ 3 000 ₽ ·</span></div></div>
 
     <section class="coffee-section" id="coffee">
       <div class="section-heading">
@@ -47,7 +100,7 @@
       </div>
       <div class="showcase" aria-live="polite">
         <button class="slider-arrow slider-prev" id="prevCoffee" type="button" aria-label="Предыдущий сорт">←</button>
-        <div class="coffee-art-wrap"><div class="coffee-art" id="coffeeArt"></div><span class="art-caption" data-i18n-html="artCaption">ROASTED WITH CARE<br />IN MOSCOW</span></div>
+        <div class="coffee-art-wrap"><div class="coffee-art-side coffee-art-side-prev" id="prevCoffeeArt"></div><div class="coffee-art" id="coffeeArt"></div><div class="coffee-art-side coffee-art-side-next" id="nextCoffeeArt"></div><span class="art-caption" data-i18n-html="artCaption">ROASTED WITH CARE<br />IN MOSCOW</span></div>
         <article class="coffee-info" id="coffeeInfo">
           <div class="coffee-meta"><span id="coffeeOrigin">ЭФИОПИЯ · ЙИРГАЧЕФФ</span><span id="coffeeIndex">01 / 04</span></div>
           <h3 id="coffeeName">Ethiopia<br /><em>Yirgacheffe</em></h3>
@@ -76,6 +129,14 @@
       <span class="manifesto-sign" data-i18n-html="manifestoSign">От фермы до вашей чашки —<br />всё имеет значение.</span>
     </section>
 
+    <section class="atmosphere-section" id="atmosphere">
+      <div class="section-heading atmosphere-heading"><div><span class="eyebrow">01 — ПРОСТРАНСТВО</span><h2>Атмосфера <em>и пространства</em></h2></div><p>Место, в которое хочется<br />возвращаться.</p></div>
+      <div class="atmosphere-grid">
+        <article class="atmosphere-card"><a class="atmosphere-image" href="#visit" aria-label="Посмотреть кофейню"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85" alt="Тёплый интерьер кофейни с деревянными деталями" loading="lazy" /><span class="image-index">01 / SPACE</span></a><div class="atmosphere-copy"><h3>Ваше место<br /><em>для паузы.</em></h3><p>Тёплый свет, хороший кофе и время, которое принадлежит только вам.</p></div></article>
+        <article class="atmosphere-card"><a class="atmosphere-image" href="#coffee" aria-label="Посмотреть отборные кофейные зёрна"><img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=1400&q=85" alt="Свежие кофейные зёрна крупным планом" loading="lazy" /><span class="image-index">02 / ORIGIN</span></a><div class="atmosphere-copy"><h3>Характер<br /><em>каждого зерна.</em></h3><p>Работаем с фермами напрямую и бережно раскрываем особенности каждого урожая.</p></div></article>
+      </div>
+    </section>
+
     <section class="menu-section" id="menu">
       <div class="section-heading menu-heading">
         <div><span class="eyebrow" data-i18n="menuEyebrow">ЗАХОДИТЕ НА ЧАШКУ</span><h2 data-i18n-html="menuTitle">Меню <em>кофейни</em></h2></div>
@@ -92,6 +153,16 @@
         <div class="bean-grid" id="beanGrid"></div>
       </div>
       <div class="menu-bottom"><span data-i18n="menuBottomLeft">СДЕЛАНО С ЛЮБОВЬЮ К ДЕТАЛЯМ</span><span data-i18n="menuBottomRight">МЕНЮ СЕЗОНА · 2025</span></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading shop-heading"><div><span class="eyebrow">02 — ВЫБРАТЬ С СОБОЙ</span><h2>Магазин <em>ROAST // LAB</em></h2></div><p>Небольшая коллекция<br />для ваших кофейных ритуалов.</p></div>
+      <div class="shop-grid">
+        <article class="shop-card"><div class="shop-card-art"><span class="shop-badge">ЭСПРЕССО</span><div class="shop-pack"><span>ROAST<br />// LAB</span><i></i><small>BRAZIL · 250 G</small></div><span class="shop-art-no">01</span></div><div class="shop-card-info"><div><h3>Бразилия · Сантос</h3><p>Карамель · фундук · какао</p></div><strong>690 ₽</strong></div><button class="shop-add" type="button" data-shop-product="0"><span>Добавить в корзину</span><span>↗</span></button></article>
+        <article class="shop-card"><div class="shop-card-art shop-card-art-light"><span class="shop-badge">ФИЛЬТР</span><div class="shop-pack shop-pack-drip"><span>ROAST<br />// LAB</span><i></i><small>DRIP BAGS · 7 PCS</small></div><span class="shop-art-no">02</span></div><div class="shop-card-info"><div><h3>Дрип-пакеты · набор</h3><p>Семь чашек в дороге</p></div><strong>890 ₽</strong></div><button class="shop-add" type="button" data-shop-product="1"><span>Добавить в корзину</span><span>↗</span></button></article>
+        <article class="shop-card"><div class="shop-card-art shop-card-art-warm"><span class="shop-badge">OBJECTS</span><div class="shop-mug" aria-hidden="true"><span>R//L</span></div><span class="shop-art-no">03</span></div><div class="shop-card-info"><div><h3>Керамическая чашка</h3><p>Матовая глазурь · 250 мл</p></div><strong>1 200 ₽</strong></div><button class="shop-add" type="button" data-shop-product="2"><span>Добавить в корзину</span><span>↗</span></button></article>
+      </div>
+      <div class="shop-foot"><span>МАЛЫЙ ТИРАЖ · СДЕЛАНО С ЗАБОТОЙ</span><a href="#coffee">СМОТРЕТЬ КОЛЛЕКЦИЮ ЗЁРЕН ↗</a></div>
     </section>
 
     <section class="visit-section" id="visit">
