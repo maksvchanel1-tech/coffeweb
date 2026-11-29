@@ -119,14 +119,47 @@ function changeCoffee(direction) {
     window.setTimeout(() => { slideLocked = false; }, 700);
   }, 290);
 }
-$('#prevCoffee').addEventListener('click', () => changeCoffee(-1));
-$('#nextCoffee').addEventListener('click', () => changeCoffee(1));
+const swipeHint = $('#swipeHint');
+let swipeHintDismissed = false;
+function dismissSwipeHint() {
+  if (swipeHintDismissed) return;
+  swipeHintDismissed = true;
+  swipeHint.classList.remove('is-visible');
+  swipeHint.classList.add('is-dismissed');
+  swipeHint.setAttribute('aria-hidden', 'true');
+}
+function showSwipeHint() {
+  if (swipeHintDismissed) return;
+  swipeHint.classList.add('is-visible');
+  swipeHint.setAttribute('aria-hidden', 'false');
+  coffeeArt.classList.remove('demo-wiggle');
+  void coffeeArt.offsetWidth;
+  coffeeArt.classList.add('demo-wiggle');
+}
+coffeeArt.addEventListener('animationend', event => {
+  if (event.animationName === 'coffee-wiggle') coffeeArt.classList.remove('demo-wiggle');
+});
+const coffeeSection = $('.coffee-section');
+if ('IntersectionObserver' in window) {
+  const swipeObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      showSwipeHint();
+      swipeObserver.disconnect();
+    }
+  }, {threshold:0.25});
+  swipeObserver.observe(coffeeSection);
+} else {
+  showSwipeHint();
+}
+$('#prevCoffee').addEventListener('click', () => { dismissSwipeHint(); changeCoffee(-1); });
+$('#nextCoffee').addEventListener('click', () => { dismissSwipeHint(); changeCoffee(1); });
 
 const swipeArea = $('.showcase');
 let gesture = null;
 function startGesture(x, y, source, target) {
   if (target.closest('button, select, a, input, textarea')) return;
   gesture = {startX:x, startY:y, currentX:x, source, horizontal:source === 'mouse', cancelled:false};
+  if (source === 'mouse') swipeArea.classList.add('is-dragging');
 }
 function moveGesture(x, y, event) {
   if (!gesture) return;
@@ -138,6 +171,7 @@ function moveGesture(x, y, event) {
     else if (Math.abs(dx) > 5) gesture.horizontal = true;
   }
   if (gesture.horizontal && !gesture.cancelled && Math.abs(dx) > 3) {
+    dismissSwipeHint();
     if (event.cancelable) event.preventDefault();
     coffeeArt.classList.add('dragging');
     coffeeArt.style.transform = `translateX(${Math.max(-70, Math.min(70, dx * 0.35))}px)`;
@@ -149,6 +183,7 @@ function finishGesture(x) {
   const shouldChange = gesture.horizontal && !gesture.cancelled && Math.abs(dx) >= 40;
   coffeeArt.classList.remove('dragging');
   coffeeArt.style.transform = '';
+  swipeArea.classList.remove('is-dragging');
   gesture = null;
   if (shouldChange) changeCoffee(dx < 0 ? 1 : -1);
 }
@@ -185,15 +220,111 @@ function renderMenu(category='classic') {
     grid.classList.remove('fade-out');
   }, 160);
 }
+function markMenuInteracted() {
+  menuGrid.classList.add('interacted');
+  dismissMenuSwipeHint();
+}
+function selectMenuCategory(category) {
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    const selected = tab.dataset.category === category;
+    tab.classList.toggle('active', selected);
+    tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+  });
+  markMenuInteracted();
+  renderMenu(category);
+}
 document.querySelectorAll('.menu-tab').forEach(tab => tab.addEventListener('click', () => {
-  document.querySelectorAll('.menu-tab').forEach(item => { item.classList.toggle('active', item === tab); item.setAttribute('aria-selected', item === tab ? 'true' : 'false'); });
-  renderMenu(tab.dataset.category);
+  selectMenuCategory(tab.dataset.category);
 }));
 $('#menuGrid').addEventListener('click', event => {
   const button = event.target.closest('[data-menu-item]');
   if (!button) return;
   const item = cafeMenu[button.dataset.category][Number(button.dataset.menuItem)];
   addToCart({type:'drink',category:button.dataset.category,itemIndex:Number(button.dataset.menuItem),grind:'inCafe',price:item.price});
+});
+
+const menuGrid = $('#menuGrid');
+const menuSwipeHint = $('#menuSwipeHint');
+let menuHintDismissed = false;
+function dismissMenuSwipeHint() {
+  if (menuHintDismissed) return;
+  menuHintDismissed = true;
+  menuSwipeHint.classList.remove('is-visible');
+  menuSwipeHint.setAttribute('aria-hidden', 'true');
+}
+function showMenuSwipeHint() {
+  if (menuHintDismissed) return;
+  menuSwipeHint.classList.add('is-visible');
+  menuSwipeHint.setAttribute('aria-hidden', 'false');
+  menuGrid.classList.remove('interacted');
+  menuGrid.classList.add('is-demo-shift');
+}
+if ('IntersectionObserver' in window) {
+  const menuObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      showMenuSwipeHint();
+      menuObserver.disconnect();
+    }
+  }, {threshold:0.15});
+  menuObserver.observe($('.menu-section'));
+} else {
+  showMenuSwipeHint();
+}
+
+let menuGesture = null;
+function startMenuGesture(x, y, source, target) {
+  if (target.closest('button, a, input, select, textarea')) return;
+  menuGesture = {startX:x,startY:y,currentX:x,source,horizontal:source === 'mouse',cancelled:false};
+  if (source === 'mouse') menuGrid.classList.add('is-dragging');
+}
+function moveMenuGesture(x, y, event) {
+  if (!menuGesture) return;
+  menuGesture.currentX = x;
+  const dx = x - menuGesture.startX;
+  const dy = y - menuGesture.startY;
+  if (menuGesture.source === 'touch' && !menuGesture.horizontal && !menuGesture.cancelled) {
+    if (Math.abs(dy) > Math.abs(dx) + 4) menuGesture.cancelled = true;
+    else if (Math.abs(dx) > 5) menuGesture.horizontal = true;
+  }
+  if (menuGesture.horizontal && !menuGesture.cancelled && Math.abs(dx) > 5) {
+    markMenuInteracted();
+    if (event.cancelable) event.preventDefault();
+  }
+}
+function finishMenuGesture(x) {
+  if (!menuGesture) return;
+  const dx = x - menuGesture.startX;
+  const shouldChange = menuGesture.horizontal && !menuGesture.cancelled && Math.abs(dx) >= 45;
+  menuGrid.classList.remove('is-dragging');
+  menuGesture = null;
+  if (!shouldChange) return;
+  const categories = Object.keys(cafeMenu);
+  const activeCategory = document.querySelector('.menu-tab.active').dataset.category;
+  const activeIndex = categories.indexOf(activeCategory);
+  const nextIndex = Math.max(0, Math.min(categories.length - 1, activeIndex + (dx < 0 ? 1 : -1)));
+  if (nextIndex !== activeIndex) selectMenuCategory(categories[nextIndex]);
+}
+menuGrid.addEventListener('touchstart', event => {
+  const touch = event.touches[0];
+  if (touch) startMenuGesture(touch.clientX,touch.clientY,'touch',event.target);
+}, {passive:true});
+menuGrid.addEventListener('touchmove', event => {
+  const touch = event.touches[0];
+  if (touch) moveMenuGesture(touch.clientX,touch.clientY,event);
+}, {passive:false});
+menuGrid.addEventListener('touchend', event => {
+  const touch = event.changedTouches[0];
+  finishMenuGesture(touch ? touch.clientX : menuGesture?.currentX);
+});
+menuGrid.addEventListener('touchcancel', () => finishMenuGesture(menuGesture?.currentX));
+menuGrid.addEventListener('mousedown', event => {
+  if (event.button === 0) startMenuGesture(event.clientX,event.clientY,'mouse',event.target);
+});
+document.addEventListener('mousemove', event => {
+  if (menuGesture?.source === 'mouse') moveMenuGesture(event.clientX,event.clientY,event);
+});
+document.addEventListener('mouseup', event => {
+  if (menuGesture?.source === 'mouse') finishMenuGesture(event.clientX);
 });
 function renderBeanMenu() {
   $('#beanGrid').innerHTML = coffees.map((coffee,index) => `<article class="bean-card"><div class="bean-card-copy"><span>${language === 'ru' ? coffee.origin : coffee.originEn}</span><h3>${language === 'ru' ? `${coffee.nameRu} <em>${coffee.varietyRu}</em>` : `${coffee.name} <em>${coffee.variety}</em>`}</h3><p>${(language === 'ru' ? coffee.notes : coffee.notesEn).join(' · ')}</p></div><div class="bean-card-buy"><label class="sr-only" for="beanGrind${index}">${tr('chooseGrind')} ${coffeeName(coffee)}</label><select id="beanGrind${index}" aria-label="${tr('chooseGrind')} ${coffeeName(coffee)}">${grindOptions()}</select><button class="button button-dark" type="button" data-bean-index="${index}"><span>${tr('addToCart')} · ${money(coffee.price)}</span></button></div></article>`).join('');
@@ -221,7 +352,25 @@ function addToCart(item) {
   if (match) match.quantity += 1;
   else cart.push({...item,quantity:1,id:`${Date.now()}-${Math.random()}`});
   renderCart();
+  dismissCoffeeCartHint();
   showToast(`${itemName(item)} ${item.type === 'drink' && language === 'ru' ? tr('drinkAdded') : tr('coffeeAdded')}`);
+}
+function dismissCoffeeCartHint() {
+  const hint = $('#coffeeCartHint');
+  hint.classList.add('is-dismissed');
+  hint.setAttribute('aria-hidden', 'true');
+  $('#addCoffee').classList.remove('cart-demo-pulse');
+}
+function updateFloatingCartButton() {
+  const button = $('#floatingCheckout');
+  const quantity = cart.reduce((sum,item) => sum + item.quantity,0);
+  const visible = quantity > 0 && !drawer.classList.contains('open') && checkoutModal.hidden;
+  button.classList.toggle('is-visible', visible);
+  button.setAttribute('aria-hidden', visible ? 'false' : 'true');
+  button.tabIndex = visible ? 0 : -1;
+  $('#floatingCheckoutLabel').textContent = language === 'ru' ? 'Перейти к оформлению заказа' : 'Go to checkout';
+  $('#floatingCheckoutCount').textContent = `(${quantity})`;
+  button.setAttribute('aria-label', `${language === 'ru' ? 'Перейти к оформлению заказа' : 'Go to checkout'} (${quantity})`);
 }
 function renderCart() {
   const quantity = cart.reduce((sum,item) => sum + item.quantity,0);
@@ -232,6 +381,7 @@ function renderCart() {
   $('#cartEmpty').hidden = cart.length > 0;
   $('#cartFooter').hidden = cart.length === 0;
   $('#cartItems').innerHTML = cart.map(item => `<article class="cart-item"><div><h3>${itemName(item)}</h3><p>${item.type === 'coffee' ? `${tr('beanWeight')} · ${tr('grinds')[item.grind]}` : item.type === 'product' ? (language === 'ru' ? shopProducts[item.productIndex].detail : shopProducts[item.productIndex].detailEn) : tr('inCafe')}</p></div><strong class="cart-item-price">${money(item.price * item.quantity)}</strong><div class="cart-item-controls"><div class="quantity-control"><button type="button" data-action="decrease" data-id="${item.id}" aria-label="${tr('decrease')}">−</button><span>${item.quantity}</span><button type="button" data-action="increase" data-id="${item.id}" aria-label="${tr('increase')}">+</button></div><button class="remove-item" type="button" data-action="remove" data-id="${item.id}">${tr('remove')}</button></div></article>`).join('');
+  updateFloatingCartButton();
 }
 $('#cartItems').addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
@@ -244,19 +394,67 @@ $('#cartItems').addEventListener('click', event => {
   renderCart();
 });
 const drawer = $('#cartDrawer');
+const checkoutModal = $('#checkoutModal');
 function setCartOpen(open) {
   drawer.classList.toggle('open',open);
   $('#drawerOverlay').classList.toggle('open',open);
   drawer.setAttribute('aria-hidden',open ? 'false' : 'true');
   document.body.classList.toggle('drawer-open',open);
+  updateFloatingCartButton();
   if (open) $('#closeCart').focus();
+}
+let checkoutReturnFocus = null;
+function setCheckoutModalOpen(open) {
+  if (open) {
+    checkoutReturnFocus = drawer.contains(document.activeElement) ? $('#openCart') : document.activeElement;
+    setCartOpen(false);
+    checkoutModal.hidden = false;
+    checkoutModal.setAttribute('aria-hidden','false');
+    document.body.classList.add('checkout-modal-open');
+    updateFloatingCartButton();
+    requestAnimationFrame(() => checkoutModal.classList.add('is-open'));
+    $('#closeCheckoutModal').focus();
+  } else {
+    checkoutModal.classList.remove('is-open');
+    checkoutModal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('checkout-modal-open');
+    window.setTimeout(() => {
+      checkoutModal.hidden = true;
+      updateFloatingCartButton();
+      if (checkoutReturnFocus && checkoutReturnFocus.isConnected) checkoutReturnFocus.focus();
+      checkoutReturnFocus = null;
+    }, 260);
+  }
 }
 $('#openCart').addEventListener('click', () => setCartOpen(true));
 $('#closeCart').addEventListener('click', () => setCartOpen(false));
 $('#drawerOverlay').addEventListener('click', () => setCartOpen(false));
 $('#continueShopping').addEventListener('click', () => setCartOpen(false));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') setCartOpen(false); });
-$('#checkoutButton').addEventListener('click', () => { setCartOpen(false); showToast(tr('orderAccepted')); cart = []; renderCart(); });
+document.addEventListener('keydown', event => {
+  if (!checkoutModal.hidden && event.key === 'Tab') {
+    const focusable = Array.from(checkoutModal.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'));
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+    return;
+  }
+  if (event.key !== 'Escape') return;
+  if (!checkoutModal.hidden) setCheckoutModalOpen(false);
+  else setCartOpen(false);
+});
+$('#checkoutButton').addEventListener('click', () => setCheckoutModalOpen(true));
+$('#floatingCheckout').addEventListener('click', () => setCartOpen(true));
+$('#closeCheckoutModal').addEventListener('click', () => setCheckoutModalOpen(false));
+$('#continueCheckoutBrowsing').addEventListener('click', () => setCheckoutModalOpen(false));
+checkoutModal.addEventListener('click', event => {
+  if (event.target === checkoutModal) setCheckoutModalOpen(false);
+});
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
@@ -271,6 +469,11 @@ $('#bookingForm').addEventListener('submit', event => {
   showToast(tr('bookingThanks').replace('{name}',name));
   event.currentTarget.reset();
 });
+const themeHint = $('#themeHint');
+const themeHintTimer = window.setTimeout(() => {
+  themeHint.classList.add('is-visible');
+  themeHint.setAttribute('aria-hidden', 'false');
+}, 1500);
 document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
   const theme = button.dataset.themeChoice;
   document.body.dataset.theme = theme;
@@ -279,6 +482,11 @@ document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEve
     option.classList.toggle('active', selected);
     option.setAttribute('aria-pressed', selected ? 'true' : 'false');
   });
+  if (theme !== 'paper') {
+    clearTimeout(themeHintTimer);
+    themeHint.classList.remove('is-visible');
+    themeHint.setAttribute('aria-hidden', 'true');
+  }
 }));
 $('#languageToggle').addEventListener('click', () => {
   language = language === 'ru' ? 'en' : 'ru';
