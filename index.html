@@ -35,6 +35,7 @@
       <button class="theme-option active" type="button" data-theme-choice="paper" aria-pressed="true"><span class="theme-index">01</span>Крафт / Бумага</button>
       <button class="theme-option" type="button" data-theme-choice="interior" aria-pressed="false"><span class="theme-index">02</span>Фото интерьера</button>
       <button class="theme-option" type="button" data-theme-choice="loft" aria-pressed="false"><span class="theme-index">03</span>Тёмный лофт</button>
+      <div class="theme-hint" id="themeHint" role="status" aria-hidden="true"><span class="hint-dot" aria-hidden="true"></span>✨ Нажмите, чтобы примерить стиль под вашу кофейню</div>
     </div>
   </section>
 
@@ -99,7 +100,7 @@
         <p data-i18n-html="collectionDescription">Каждая пачка — отдельная история<br />о месте, людях и вкусе.</p>
       </div>
       <div class="showcase" aria-live="polite">
-        <div class="coffee-art-wrap"><div class="coffee-art-side coffee-art-side-prev" id="prevCoffeeArt"></div><div class="coffee-art" id="coffeeArt"></div><div class="coffee-art-side coffee-art-side-next" id="nextCoffeeArt"></div><span class="art-caption" data-i18n-html="artCaption">ROASTED WITH CARE<br />IN MOSCOW</span><button class="slider-arrow slider-prev" id="prevCoffee" type="button" aria-label="Предыдущий сорт">←</button><button class="slider-arrow slider-next" id="nextCoffee" type="button" aria-label="Следующий сорт">→</button></div>
+        <div class="coffee-art-wrap"><div class="coffee-art-side coffee-art-side-prev" id="prevCoffeeArt"></div><div class="coffee-art" id="coffeeArt"></div><div class="coffee-art-side coffee-art-side-next" id="nextCoffeeArt"></div><span class="art-caption" data-i18n-html="artCaption">ROASTED WITH CARE<br />IN MOSCOW</span><div class="swipe-hint" id="swipeHint" role="status" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V6a2 2 0 0 1 4 0v5-2a2 2 0 0 1 4 0v2-1a2 2 0 0 1 4 0v6a6 6 0 0 1-6 6h-2c-2 0-3.5-.8-4.8-2.2L4 16a2 2 0 0 1 3-2.6L9 15"/><path d="M2 8h3m-1.5-1.5v3M19 3v3m-1.5-1.5h3"/></svg><span>← Потяните пачку или свайпните, чтобы полистать сорта →</span></div><button class="slider-arrow slider-prev" id="prevCoffee" type="button" aria-label="Предыдущий сорт">←</button><button class="slider-arrow slider-next" id="nextCoffee" type="button" aria-label="Следующий сорт">→</button></div>
         <article class="coffee-info" id="coffeeInfo">
           <div class="coffee-meta"><span id="coffeeOrigin">ЭФИОПИЯ · ЙИРГАЧЕФФ</span><span id="coffeeIndex">01 / 04</span></div>
           <h3 id="coffeeName">Ethiopia<br /><em>Yirgacheffe</em></h3>
@@ -112,9 +113,10 @@
           <div class="purchase-row">
             <label class="sr-only" for="heroGrind" data-i18n="grindLabel">Помол</label>
             <select id="heroGrind" aria-label="Выбрать помол"></select>
-            <button class="button button-dark" id="addCoffee" type="button"><span data-i18n="addToCart">В корзину</span><span>↗</span></button>
+            <button class="button button-dark cart-demo-pulse" id="addCoffee" type="button"><span data-i18n="addToCart">В корзину</span><span>↗</span></button>
           </div>
           <div class="coffee-price"><strong id="coffeePrice"></strong><span data-i18n="coffeeWeight">250 г · свежеобжаренный</span></div>
+          <div class="coffee-cart-hint" id="coffeeCartHint" role="status" aria-hidden="false"><span class="coffee-cart-hint-dot" aria-hidden="true"></span><span>✨ Нажмите «В корзину», чтобы протестировать оформление заказа</span></div>
         </article>
         <div class="slider-progress"><span id="progressBar"></span></div>
       </div>
@@ -146,6 +148,7 @@
         <button class="menu-tab" type="button" role="tab" aria-selected="false" data-category="desserts"><span data-i18n="tabDesserts">Десерты</span> <span>03</span></button>
       </div>
       <div class="menu-grid" id="menuGrid" role="tabpanel"></div>
+      <div class="menu-swipe-hint" id="menuSwipeHint" role="status" aria-hidden="true"><span class="menu-hint-dot" aria-hidden="true"></span><span>👈 Свайпните карточки влево или вправо, чтобы переключить раздел меню</span></div>
       <div class="bean-menu">
         <div class="bean-menu-heading"><span class="eyebrow" data-i18n="beansEyebrow">ЗЁРНА ДОМОЙ</span><span data-i18n="allBeans">ВСЕ СОРТА · 250 Г</span></div>
         <div class="bean-grid" id="beanGrid"></div>
@@ -177,7 +180,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><a class="footer-brand" href="#home">ROAST <span>//</span> LAB</a><span data-i18n="footerTagline">КОФЕ, КОТОРЫЙ ОСТАЁТСЯ С ВАМИ.</span><a href="mailto:hello@roastlab.coffee">HELLO@ROASTLAB.COFFEE ↗</a><span>© 2025 ROAST // LAB</span></footer>
+  <footer class="site-footer"><a class="footer-brand" href="#home">ROAST <span>//</span> LAB</a><span data-i18n="footerTagline">КОФЕ, КОТОРЫЙ ОСТАЁТСЯ С ВАМИ.</span><a href="mailto:hello@roastlab.coffee">HELLO@ROASTLAB.COFFEE ↗</a><span>© 2025 ROAST // LAB</span><div class="author-watermark">MADE BY @KFCking333 × @LZG_gebhardBoden</div></footer>
 
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" aria-hidden="true">
@@ -186,6 +189,21 @@
     <div class="cart-empty" id="cartEmpty"><span>☕</span><p data-i18n-html="emptyCart">Здесь пока тихо.<br />Выберите кофе по душе.</p><button class="text-link" id="continueShopping" type="button"><span data-i18n="continueShopping">К выбору кофе</span> ↗</button></div>
     <div class="cart-footer" id="cartFooter"><div class="cart-total"><span data-i18n="total">ИТОГО</span><strong id="cartTotal">0 ₽</strong></div><button class="button button-dark checkout-button" id="checkoutButton" type="button"><span data-i18n="checkout">Оформить заказ</span><span>↗</span></button><p data-i18n="deliveryNote">Доставка рассчитывается при оформлении</p></div>
   </aside>
+  <div class="checkout-modal" id="checkoutModal" aria-hidden="true" hidden>
+    <section class="checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" aria-describedby="checkoutModalDescription">
+      <button class="checkout-modal-close" id="closeCheckoutModal" type="button" aria-label="Закрыть окно">×</button>
+      <span class="checkout-modal-eyebrow">ДЕМО-РЕЖИМ <i>•</i> ТЕСТОВАЯ ВИТРИНА</span>
+      <h2 id="checkoutModalTitle">Понравилось, как работает <em>сайт?</em></h2>
+      <p class="checkout-modal-description" id="checkoutModalDescription">Это демонстрационный сайт-витрина. В реальном проекте заказы из этой корзины моментально прилетают вам в Telegram (вместе с составом заказа, контактами клиента и оплатой по СБП или картой).</p>
+      <div class="checkout-modal-offer">Хотите такой же быстрый и стильный сайт для вашей кофейни или бизнеса? Соберём под ваш бренд за 1–2 дня и бесплатно сделаем концепт первого экрана, чтобы вы оценили результат до оплаты.</div>
+      <div class="checkout-modal-actions">
+        <a class="checkout-modal-telegram" href="https://maksvchanel1-tech.github.io/demoweb/" target="_blank" rel="noopener noreferrer">Заказать сайт <span>↗</span></a>
+        <button class="checkout-modal-continue" id="continueCheckoutBrowsing" type="button">Продолжить просмотр</button>
+      </div>
+      <div class="checkout-modal-watermark">MADE BY @KFCking333 <span>×</span> @LZG_gebhardBoden</div>
+    </section>
+  </div>
+  <button class="floating-checkout" id="floatingCheckout" type="button" aria-hidden="true" tabindex="-1"><span id="floatingCheckoutLabel">Перейти к оформлению заказа</span><span class="floating-checkout-count" id="floatingCheckoutCount">(0)</span><span aria-hidden="true">↗</span></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
